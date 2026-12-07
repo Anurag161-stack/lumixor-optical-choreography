@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace lumixor.example with the final production domain before launch.
+Sitemap: https://lumixor.example/sitemap.xml

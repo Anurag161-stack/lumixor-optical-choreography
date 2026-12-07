@@ -1,0 +1,28 @@
+# LUMIXOR
+
+> LUMIXOR is a concept for a compact independent external camera designed to pair with a smartphone.
+
+## Product concept
+
+- The proposed device has its own image sensor, optics and camera electronics; it is not a clip-on lens for a phone's built-in camera.
+- The mechanical concept uses two spring-loaded side grips and a bottom support with protective pads.
+- A wired USB-C data connection is planned for supported phones. The mount, rather than the connector, is intended to carry the camera's weight.
+- A magnetic mounting option is being considered for compatible phones. Magnetic mounting alone does not provide a camera data connection.
+- A companion app, final sensor, optics, device compatibility, product dimensions, pricing and performance have not been fully validated.
+
+## Website
+
+- The home page presents the product story, proposed mounting architecture and five photography application concepts.
+- Navigation uses in-page anchors: `#product-story`, `#applications` and `#motion-lab`.
+- The site is a concept presentation, not a retail checkout; it does not accept orders or represent validated specifications.
+
+## Motion Studio
+
+The Motion Studio is an interactive section after the main product experience. It includes a scrub/play/reverse optical sequence, staggered glass assembly, spring-grip interaction, focus-travel control and a copyable Anime.js timeline example.
+
+## Contact and availability
+
+No public contact address, business address, retail price, or sales availability has been supplied for publication.
+
+## Motion Studio
+The Motion Studio provides interactive concept studies for the optical assembly timeline, staggered optical elements, spring-loaded grip movement and focus travel. It uses Anime.js 4.5.0 from a pinned CDN resource with a reduced-motion-aware fallback.
