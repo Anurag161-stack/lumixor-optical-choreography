@@ -1,11 +1,45 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],motionPreference=matchMedia('(prefers-reduced-motion:reduce)');let RM=motionPreference.matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ramp=(p,a,b)=>cl((p-a)/(b-a)),sm=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t,win=(p,a,b,c,d)=>ramp(p,a,b)*(1-ramp(p,c,d));
-let ok=typeof THREE!=='undefined',ren,scene,cam,root,led,focusSleeve=null,irisPack=null,lensGroup=null,lensElementGlassMat=null,lensElementCoatMat=null,parts=[],irisBlades=[],opticRays=[],opticalAnchorRefs=[],systemAnchorRefs=[],gripAnchors=[],dragOffset={x:0,y:0},dragReturning=false,W=innerWidth,H=innerHeight;
+let ok=typeof THREE!=='undefined',ren,scene,cam,root,led,focusSleeve=null,irisPack=null,lensGroup=null,lensElementGlassMat=null,lensElementCoatMat=null,parts=[],irisBlades=[],opticRays=[],opticalAnchorRefs=[],systemAnchorRefs=[],gripAnchors=[],dragOffset={x:0,y:0},dragReturning=false,featureOrbit=null,featureOrbitCards=[],featureOrbitRing=null,W=innerWidth,H=innerHeight;
+const cursorRing=$('#cursor-ring'),cursorDot=$('#cursor-dot');
+let pointerX=innerWidth/2,pointerY=innerHeight/2,cursorX=pointerX,cursorY=pointerY;let pointerNX=0,pointerNY=0,pointerTX=0,pointerTY=0;
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.body.classList.add('has-custom-cursor');}
+addEventListener('pointermove',event=>{
+ pointerX=event.clientX;pointerY=event.clientY;
+ pointerTX=cl((event.clientX/Math.max(1,innerWidth)-.5)*2,-1,1);
+ pointerTY=cl((event.clientY/Math.max(1,innerHeight)-.5)*2,-1,1);
+},{passive:true});
+// Recentre the scene when the pointer leaves the browser, avoiding a permanently tilted product.
+addEventListener('blur',()=>{pointerTX=0;pointerTY=0;});
+document.addEventListener('mouseleave',()=>{pointerTX=0;pointerTY=0;});
+function buildFeatureOrbit(){
+ featureOrbit=new THREE.Group();scene.add(featureOrbit);featureOrbitCards=[];
+ const cards=[['01','SENSOR','INDEPENDENT'],['02','OPTICS','INTEGRATED'],['03','GLASS','ALIGNED'],['04','FOCUS','MECHANICAL'],['05','MOUNT','THREE POINT'],['06','GRIP','SPRING LOADED'],['07','USB-C','DATA LINK'],['08','PHONE','VIEWFINDER'],['09','APP','CONTROL'],['10','FORM','PORTABLE'],['11','IMAGE','A NEW VIEW']];
+ cards.forEach(([number,title,sub],index)=>{
+  const canvas=document.createElement('canvas');canvas.width=420;canvas.height=520;const g=canvas.getContext('2d');
+  const gradient=g.createLinearGradient(0,0,420,520);gradient.addColorStop(0,'rgba(37,47,67,.96)');gradient.addColorStop(.55,'rgba(13,20,33,.94)');gradient.addColorStop(1,'rgba(7,10,20,.98)');g.fillStyle=gradient;g.fillRect(0,0,420,520);
+  g.strokeStyle='rgba(225,233,238,.28)';g.lineWidth=2;g.strokeRect(18,18,384,484);
+  g.fillStyle='rgba(244,241,234,.5)';g.font='500 16px Inter,Arial,sans-serif';g.letterSpacing='4px';g.fillText('LUMIXOR / FIELD NOTE',34,52);
+  g.fillStyle='#FF6A1A';g.font='400 34px \"Bebas Neue\",sans-serif';g.fillText(number,34,110);
+  const cx=210,cy=270;
+  g.strokeStyle='rgba(185,165,255,.44)';g.lineWidth=2;
+  for(let r=32;r<126;r+=23){g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.stroke()}
+  g.strokeStyle='rgba(244,241,234,.34)';g.beginPath();g.moveTo(210,126);g.lineTo(210,414);g.moveTo(72,270);g.lineTo(348,270);g.stroke();
+  g.fillStyle='rgba(185,165,255,.18)';g.beginPath();g.arc(cx,cy,23+(index%3)*8,0,Math.PI*2);g.fill();
+  g.fillStyle='#F4F1EA';g.font='400 36px \"Viaoda Libre\",serif';g.fillText(title,34,442);
+  g.fillStyle='rgba(244,241,234,.55)';g.font='500 13px Inter,Arial,sans-serif';g.letterSpacing='3px';g.fillText(sub,34,476);
+  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(4,ren.capabilities.getMaxAnisotropy());
+  const material=new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.4,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1.78,2.2),material);const angle=index/cards.length*Math.PI*2;const radius=8.95;
+  mesh.position.set(Math.cos(angle)*radius,-1.35+Math.sin(angle)*radius*.72,-3.55+Math.cos(angle*2)*.32);mesh.lookAt(mesh.position.x,mesh.position.y,mesh.position.z+1);mesh.rotation.z=angle*.055;featureOrbit.add(mesh);featureOrbitCards.push(mesh);
+ });
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(8.25,.012,5,160),new THREE.MeshBasicMaterial({color:0xb9a5ff,transparent:true,opacity:.17,depthWrite:false,toneMapped:false}));ring.position.set(0,-1.35,-3.8);featureOrbit.add(ring);featureOrbitRing=ring;
+}
 /* ===== procedural 3D model ===== */
 function rr(w,h,r,d,b){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:5,curveSegments:14});g.translate(0,0,-d/2);return g}
 function build(){
  ren=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:false});
- ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.08;
+ ren.outputColorSpace=THREE.SRGBColorSpace;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.08;
  ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.1,100);parts=[];
  /* A controlled studio environment: large softboxes create broad, plausible reflections on glass and anodised metal. */
@@ -14,7 +48,7 @@ function build(){
  es.add(new THREE.Mesh(new THREE.SphereGeometry(30,24,16),new THREE.MeshBasicMaterial({color:0x090b0f,side:THREE.BackSide})));
  pn(16,5,0,11,5,5.5,0xf2f0eb);pn(3,16,-11,2,6,4.4,0xdeddd8);pn(2.5,13,12,0,4,3.8,0xe9e2d8);pn(14,2.5,0,-8,9,1.3,0xe8e5df);pn(8,8,0,3,15,2.1,0xffffff);pn(4,10,6,-2,-12,1.35,0xd8d7d2);
  scene.environment=pm.fromScene(es,.02).texture;pm.dispose();
- const cv=(n,f,h=n)=>{const c=document.createElement('canvas');c.width=n;c.height=h;f(c.getContext('2d'),n,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(8,ren.capabilities.getMaxAnisotropy());t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;return t};
+ const cv=(n,f,h=n)=>{const c=document.createElement('canvas');c.width=n;c.height=h;f(c.getContext('2d'),n,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,ren.capabilities.getMaxAnisotropy());t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;return t};
  /* Deterministic micro-textures keep the finish consistent between visits. */
  let textureSeed=20261121;const textureRandom=()=>{textureSeed=(textureSeed*1664525+1013904223)>>>0;return textureSeed/4294967296};
  const brushed=cv(256,(g,n)=>{g.fillStyle='#808080';g.fillRect(0,0,n,n);for(let i=0;i<1700;i++){const v=105+textureRandom()*90|0;g.fillStyle=`rgba(${v},${v},${v},${.12+textureRandom()*.18})`;g.fillRect(0,textureRandom()*n,n,1)}});
@@ -60,7 +94,7 @@ function build(){
  const microEtch=cv(768,(g,n,h)=>{g.clearRect(0,0,n,h);g.textAlign='center';g.textBaseline='middle';g.font='600 19px Arial,sans-serif';g.fillStyle='rgba(194,202,202,.58)';g.letterSpacing='5px';g.fillText('EXTERNAL CAMERA  ·  MODULE 01',n/2,h/2)} ,72);
  const microEtchMat=new THREE.MeshBasicMaterial({map:microEtch,transparent:true,opacity:.72,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
  const screenMaterial=new THREE.MeshBasicMaterial({map:screenTex,side:THREE.DoubleSide,toneMapped:false});
- const lt=new THREE.TextureLoader().load('assets/lumixor-surface-texture.jpg');lt.encoding=THREE.sRGBEncoding;
+ const lt=new THREE.TextureLoader().load('assets/lumixor-surface-texture.jpg');lt.colorSpace=THREE.SRGBColorSpace;
  const photo=M({color:0xffffff,map:lt,metalness:.08,roughness:.12,clearcoat:.92,clearcoatRoughness:.018,emissive:0x050606,emissiveMap:lt,emissiveIntensity:.025});
  /* Multi-coated optical glass: very restrained smoke, cool green and violet interference, not a bright coloured disc. */
  /* Multi-element optical glass: smoked neutral lenses with a faint cool-grey/cyan anti-reflective cast, like the supplied exploded-optics reference. The tint stays subtle when assembled and becomes legible as the elements separate during the existing scroll animation. */
@@ -96,7 +130,7 @@ function build(){
  });
  const lensMarkMat=new THREE.MeshBasicMaterial({map:lensMarkTex,transparent:true,opacity:.78,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
  const cy=(r1,r2,h,seg=80)=>new THREE.CylinderGeometry(r1,r2,h,seg).rotateX(Math.PI/2),B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
- root=new THREE.Group();scene.add(root);
+ buildFeatureOrbit();root=new THREE.Group();scene.add(root);
  const trackPart=(o,dir,span=[0,1],motion={})=>{parts.push({o,b:o.position.clone(),d:new THREE.Vector3(...dir),a:span[0],z:span[1],rot:o.rotation.clone(),spin:motion.spin||0,tilt:motion.tilt||0,pulse:motion.pulse||0});return o};
  const add=(g,m,x,y,z,dir,par,span)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(par||root).add(o);if(dir)trackPart(o,dir,span||[.42,.84]);return o};
  const tor=(r,t,seg=72)=>new THREE.TorusGeometry(r,t,14,seg);
@@ -388,9 +422,19 @@ const cpE=$('#cp'),apps=$('#applications'),bgs=$('#bgs');
 function ui(p){const b=sm(ramp(p,.84,.94)),h=1-sm(ramp(p,.075,.16));vis(cpE,h*(1-b));if(cpE)cpE.style.transform=innerWidth<=900?'none':`translateY(calc(-50% - ${40*(1-h)}px))`;
  fr.classList.toggle('product-focus',p>.10&&p<.84);fr.classList.toggle('is-system-components',p>.115&&p<.385);fr.classList.toggle('is-optical-components',p>=.385&&p<.825);
  vis(apps,b);bgs.style.opacity=b;$('#bar').style.opacity=1-sm(ramp(p,.075,.15));$('#bar i').style.setProperty('--p',p)}
-function render(dt){tm+=dt;const p=cur;pose(p);const b=sm(ramp(p,.84,.94)),k=RM?1:1-Math.pow(.001,dt/1000);
+function render(dt){
+ tm+=dt;const p=cur;
+ // Cursor-driven parallax: the complete phone + independent camera responds to pointer X/Y.
+ // A time-based spring keeps the movement smooth and consistent across refresh rates.
+ const pointerEase=RM?1:1-Math.exp(-dt/82);
+ pointerNX+=(pointerTX-pointerNX)*pointerEase;
+ pointerNY+=(pointerTY-pointerNY)*pointerEase;
+ pose(p);const b=sm(ramp(p,.84,.94)),k=RM?1:1-Math.pow(.001,dt/1000);
  tmpAP.fromArray(AP[ai][0]);tmpAT.fromArray(AP[ai][1]);ap[0].lerp(tmpAP,k*.35);ap[1].lerp(tmpAT,k*.35);
- cam.position.copy(tmpP).lerp(ap[0],b);lookAtTarget.copy(tmpT).lerp(ap[1],b);cam.lookAt(lookAtTarget);
+ cam.position.copy(tmpP).lerp(ap[0],b);
+ // Noticeable camera parallax, strongest in the opening hero and gently reduced deeper in the story.
+ cam.position.x+=pointerNX*.46*(1-b);cam.position.y-=pointerNY*.32*(1-b);
+ lookAtTarget.copy(tmpT).lerp(ap[1],b);cam.lookAt(lookAtTarget);
  /* Lens assembly sequence: the front retaining group separates first, then glass, diaphragm,
     focus helicoid and rear contacts. A short full-exploded hold makes each optical layer readable;
     scrolling back runs the same choreography in reverse. The phone, camera shell, clamps and USB-C
@@ -401,6 +445,18 @@ function render(dt){tm+=dt;const p=cur;pose(p);const b=sm(ramp(p,.84,.94)),k=RM?
  const focusTravel=sm(ramp(pe,.12,.86));
  /* Subtle Anime.js-linked breathing sits on top of the approved V9 optical choreography. */
  const storyMotion=window.LUMIXOR_SCROLL_STATE?.progress??p;
+ if(featureOrbit){
+  const orbitFade=1-sm(ramp(storyMotion,.055,.205));
+  featureOrbit.visible=orbitFade>.012;
+  // Eleven technical field-note planes form a product orbit; the ring follows the cursor on both axes.
+  featureOrbit.rotation.z=Math.sin(tm/5200)*.012+pointerNX*.052;
+  featureOrbit.rotation.y=Math.sin(tm/7100)*.012+pointerNX*.29;
+  featureOrbit.rotation.x=pointerNY*.21;
+  featureOrbit.position.x=pointerNX*.14;
+  featureOrbit.position.y=-pointerNY*.10;
+  featureOrbitCards.forEach(card=>{card.material.opacity=.47*orbitFade});
+  if(featureOrbitRing)featureOrbitRing.material.opacity=.22*orbitFade;
+ }
  const opticalBreath=Math.sin(sm(ramp(storyMotion,.385,.79))*Math.PI);
  lensGroup.scale.setScalar(1+opticalBreath*.006);
  lensGroup.rotation.z=opticalBreath*.004;
@@ -410,7 +466,14 @@ function render(dt){tm+=dt;const p=cur;pose(p);const b=sm(ramp(p,.84,.94)),k=RM?
  lensElementGlassMat.opacity=lerp(.34,.64,pe);lensElementCoatMat.opacity=lerp(.20,.42,pe);
  opticRays.forEach(ray=>{ray.material.opacity=.34*Math.sin(Math.PI*pe);ray.visible=pe>.025&&pe<.98});
  if(dragReturning&&!window.anime?.animate){dragOffset.x*=.88;dragOffset.y*=.88;if(Math.abs(dragOffset.x)+Math.abs(dragOffset.y)<.001){dragOffset.x=0;dragOffset.y=0;dragReturning=false;}}
- const idle=RM?0:Math.sin(tm/1600);root.rotation.y=idle*.028+dragOffset.y+Math.sin(storyMotion*Math.PI*2)*.006;root.rotation.x=dragOffset.x;root.position.y=idle*.06+dragOffset.x*.12+Math.sin(storyMotion*Math.PI)*.018;led.material.color.setScalar(.88+.12*Math.sin(tm/900)).multiply(new THREE.Color(.92,.91,.88));
+ const idle=RM?0:Math.sin(tm/1600);
+ // Stronger two-axis model response: pointer movement visibly turns and shifts the whole assembly.
+ root.rotation.y=idle*.022+dragOffset.y+pointerNX*.24+Math.sin(storyMotion*Math.PI*2)*.006;
+ root.rotation.x=dragOffset.x-pointerNY*.16;
+ root.rotation.z=-pointerNX*.035;
+ root.position.x=pointerNX*.24;
+ root.position.y=idle*.045+dragOffset.x*.12-pointerNY*.18+Math.sin(storyMotion*Math.PI)*.018;
+ led.material.color.setScalar(.88+.12*Math.sin(tm/900)).multiply(new THREE.Color(.92,.91,.88));
  const w=W,h=H,asp=w/h,mob=asp<1;cam.aspect=asp;cam.fov=mob?lerp(48,54,sm(ramp(p,.37,.54))*(1-sm(ramp(p,.72,.83)))):lerp(30,28.8,b*.7);const sx=mob?0:lerp(.17,0,b),sy=mob?lerp(.2,-.12,b):0;cam.setViewOffset(w,h,-sx*w,-sy*h,w,h);cam.updateProjectionMatrix();
  updateOpticalAnnotations(p,pe);ren.render(scene,cam)}
 const annotationRoot=$('#optical-annotations'),systemAnnotationRoot=$('#system-annotations');
@@ -517,11 +580,11 @@ function updateOpticalAnnotations(progress,exposure){
 function showWebGLFallback(){if(!fr.classList.contains('nogl'))fr.classList.add('nogl');const image=$('.fb');if(image&&!image.getAttribute('src'))image.src=image.dataset.src;ok=false;if(ren){try{ren.dispose()}catch(_){}}}
 function size(){W=innerWidth;H=innerHeight;if(ok&&ren){ren.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));ren.setSize(W,H,false)}}
 const stageTrack=$('.track');const stageEnd=()=>stageTrack?stageTrack.offsetHeight:Math.round(innerHeight*7);const prog=()=>{const m=Math.max(1,stageEnd()-innerHeight);return cl((scrollY||0)/m)};
-function frame(now){const driven=window.LUMIXOR_SCROLL_STATE?.progress;if(Number.isFinite(driven))tgt=cl(driven);const dt=Math.min(64,now-last);last=now;cur+=(tgt-cur)*(RM?1:1-Math.pow(.89,dt/16.667));if(Math.abs(tgt-cur)<2e-5)cur=tgt;if(cur!==prev){prev=cur;ui(cur);syncNav(cur)}if(ok){try{render(dt)}catch(_){showWebGLFallback()}}raf=requestAnimationFrame(frame)}
+function frame(now){const driven=window.LUMIXOR_SCROLL_STATE?.progress;if(Number.isFinite(driven))tgt=cl(driven);const dt=Math.min(64,now-last);last=now;cur+=(tgt-cur)*(RM?1:1-Math.pow(.89,dt/16.667));if(Math.abs(tgt-cur)<2e-5)cur=tgt;if(cur!==prev){prev=cur;ui(cur);syncNav(cur)}if(cursorRing){cursorX+=(pointerX-cursorX)*(RM?1:.22);cursorY+=(pointerY-cursorY)*(RM?1:.22);cursorRing.style.transform=`translate3d(${cursorX}px,${cursorY}px,0) translate(-50%,-50%)`;if(cursorDot)cursorDot.style.transform=`translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;}if(ok&&(scrollY||0)<stageEnd()){try{render(dt)}catch(_){showWebGLFallback()}}raf=requestAnimationFrame(frame)}
 let raf=0;function startFrameLoop(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}function stopFrameLoop(){if(raf){cancelAnimationFrame(raf);raf=0}}
 function syncNav(p){const current=(scrollY||0)>=(stageEnd()-2)?2:(p>=.84?1:0);$$('[data-go]').forEach(el=>{if(el.tagName==='A'){if(Number(el.dataset.go)===current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}});fr.classList.toggle('stage-hidden',current===2)}
-addEventListener('scroll',()=>{tgt=prog();syncNav(tgt);if((scrollY||0)<stageEnd())startFrameLoop();else stopFrameLoop()},{passive:true});addEventListener('resize',()=>{size();tgt=prog();syncNav(tgt)});addEventListener('popstate',()=>go(location.hash==='#motion-lab'?2:location.hash==='#applications'?1:0,false));
-function go(v,updateHistory=true){const route=v===2?'motion-lab':v===1?'applications':'product-story';const top=route==='motion-lab'?stageEnd():route==='applications'?Math.max(0,(stageEnd()-innerHeight)*.94):0;if(updateHistory&&location.hash!=='#'+route)history.pushState({lumixorRoute:route},'', '#'+route);setMenu(false);scrollTo({top,behavior:RM?'auto':'smooth'});syncNav(prog())}
+addEventListener('scroll',()=>{tgt=prog();syncNav(tgt);startFrameLoop()},{passive:true});addEventListener('resize',()=>{size();tgt=prog();syncNav(tgt)});addEventListener('popstate',()=>go(location.hash==='#motion-lab'?2:location.hash==='#applications'?1:0,false));
+function go(v,updateHistory=true){const route=v===2?'motion-lab':v===1?'applications':'product-story';const top=route==='motion-lab'?(document.querySelector('#motion-lab')?.offsetTop??stageEnd()):route==='applications'?Math.max(0,(stageEnd()-innerHeight)*.94):0;if(updateHistory&&location.hash!=='#'+route)history.pushState({lumixorRoute:route},'', '#'+route);setMenu(false);scrollTo({top,behavior:RM?'auto':'smooth'});syncNav(prog())}
 let op;const ad=$('#ad'),bd=$('#bd');function openD(d,o,fx){if(!d||typeof d.showModal!=='function')return;op=o;document.body.classList.add('lock');d.showModal();const target=$(fx);if(target)target.focus({preventScroll:true})}
 [ad,bd].forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{document.body.classList.remove('lock');if(op)op.focus({preventScroll:true})})});$('#ac').onclick=()=>ad.close();$('#bc').onclick=()=>bd.close();
 const fr=$('#fr'),bg=$('#bg');function setMenu(o){fr.classList.toggle('mo',o);bg.setAttribute('aria-expanded',String(o));bg.setAttribute('aria-label',o?'Close menu':'Open menu');bg.textContent=o?'✕':'☰';if(o){const first=$('#mn a');if(first)first.focus()}}bg.onclick=()=>setMenu(!fr.classList.contains('mo'));
@@ -563,6 +626,6 @@ glCanvas.addEventListener('pointermove',event=>{
 });
 ['pointerup','pointercancel','lostpointercapture'].forEach(name=>glCanvas.addEventListener(name,releaseDrag));
 glCanvas.addEventListener('webglcontextlost',event=>{event.preventDefault();showWebGLFallback()},{passive:false});
-if(!ok){fr.classList.add('nogl');const im=$('.fb');if(im&&!im.getAttribute('src'))im.src=im.dataset.src;}size();if(location.hash==='#motion-lab'){scrollTo({top:stageEnd(),behavior:'auto'})}else if(location.hash==='#applications'){scrollTo({top:Math.max(0,(stageEnd()-innerHeight)*.94),behavior:'auto'})}else if(location.hash==='#product-story'){scrollTo({top:0,behavior:'auto'})}tgt=cur=prog();ui(cur);syncNav(cur);if((scrollY||0)<stageEnd())startFrameLoop();else stopFrameLoop();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFrameLoop();else{size();tgt=prog();if((scrollY||0)<stageEnd())startFrameLoop()}});addEventListener('pagehide',stopFrameLoop);addEventListener('pageshow',()=>{size();tgt=prog();if((scrollY||0)<stageEnd())startFrameLoop()});
+if(!ok){fr.classList.add('nogl');const im=$('.fb');if(im&&!im.getAttribute('src'))im.src=im.dataset.src;}size();if(location.hash==='#motion-lab'){scrollTo({top:stageEnd(),behavior:'auto'})}else if(location.hash==='#applications'){scrollTo({top:Math.max(0,(stageEnd()-innerHeight)*.94),behavior:'auto'})}else if(location.hash==='#product-story'){scrollTo({top:0,behavior:'auto'})}tgt=cur=prog();ui(cur);syncNav(cur);startFrameLoop();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFrameLoop();else{size();tgt=prog();startFrameLoop()}});addEventListener('pagehide',stopFrameLoop);addEventListener('pageshow',()=>{size();tgt=prog();startFrameLoop()});
 if(motionPreference.addEventListener)motionPreference.addEventListener('change',e=>{RM=e.matches;if(RM){cur=tgt=prog();ui(cur)}});else if(motionPreference.addListener)motionPreference.addListener(e=>{RM=e.matches;if(RM){cur=tgt=prog();ui(cur)}});

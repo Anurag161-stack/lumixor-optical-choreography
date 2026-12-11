@@ -8,7 +8,7 @@ From the extracted project root:
 py -m http.server 5515 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:5515/`. This is a static website and requires no package install or build command. The browser needs internet access to load the pinned Three.js and Anime.js CDN assets.
+Open `http://127.0.0.1:5515/`. This is a static website and requires no package install or build command. The browser needs internet access to load the pinned Three.js, Anime.js and Lucide CDN assets and the four Google Fonts. The local fallback render and page structure remain available if WebGL fails.
 
 ## Static hosting
 
@@ -18,7 +18,7 @@ Before production:
 
 1. Replace every `https://lumixor.example` canonical, sitemap, robots, JSON-LD and social URL with the real domain.
 2. Configure HTTPS and the host's security headers.
-3. Confirm the pinned Three.js and Anime.js CDN resources load and the CSP allows only those exact origins/paths.
+3. Confirm the pinned Three.js, Anime.js and Lucide CDN resources and Google Fonts load, and the CSP permits the declared origins. The supplied header templates are aligned to these dependencies.
 4. Test desktop, tablet, narrow mobile and short-landscape layouts, including the complete 20-part optical sequence and reverse scroll.
 5. Verify the custom 404 response from the hosting provider; placing `404.html` in the folder does not guarantee every provider uses it automatically.
 

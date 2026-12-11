@@ -1,10 +1,19 @@
-# LUMIXOR — Optical Choreography
+# LUMIXOR V16 — Editorial Product Experience
 
-A cinematic, scroll-driven product concept site for **LUMIXOR**, a proposed compact external camera designed to work with a smartphone.
+A cinematic, editorial single-page product experience for **LUMIXOR**, a proposed independent external camera designed to pair with a smartphone. V16 borrows the pacing and visual language of a limited-run product label storefront, but keeps the product story focused on camera engineering rather than a fictional retail sale.
 
 The experience introduces the phone-mounted camera, then guides visitors through a named optical assembly study with a reversible exploded/reassembly sequence and a five-part applications experience.
 
 > **Concept notice:** LUMIXOR is a design concept, not a released or validated product. Sensor choice, optical prescription, dimensions, mechanical fit, spring force, USB-C data/power behaviour, device compatibility, performance and retail pricing have not been validated.
+
+## V16 experience
+
+- Dark editorial palette with Viaoda Libre, Bebas Neue, Imprima and Inter typography.
+- Three.js r160 hero scene with eleven orbital technical field-note planes, pointer-responsive camera drift and the existing approved product model.
+- Preserved 20-part optical assembly sequence and reverse-scroll reassembly.
+- 12-column product-story grid, eight-card horizontal field-note shelf, sticky camera-detail panel and animated design-principles slider.
+- Magnetic controls, progress indicator, reveal animations, responsive navigation, custom cursor and an accessible concept-kit drawer (no checkout or purchase claim).
+- Tailwind CSS 4 theme and generated `assets/tailwind.css`.
 
 ## Highlights
 
@@ -18,7 +27,7 @@ The experience introduces the phone-mounted camera, then guides visitors through
 
 ## Run locally
 
-This is a static, no-build website. It does not require `npm install` or Vite.
+This is a static, no-build website. It does not require `npm install` or Vite to preview the checked-in CSS bundle.
 
 ### Windows PowerShell
 
@@ -62,7 +71,8 @@ The repository contains `_headers`, `vercel.json` and `.htaccess` examples. A ho
 
 ## Third-party libraries
 
-- [Three.js r128](https://threejs.org/) — MIT License.
+- [Three.js r160](https://threejs.org/) — MIT License.
+- [Lucide 0.468.0](https://lucide.dev/) — ISC License.
 - [Anime.js 4.5.0](https://animejs.com/) — MIT License.
 
 The libraries are version-pinned in the page. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -70,3 +80,6 @@ The libraries are version-pinned in the page. See [THIRD_PARTY_NOTICES.md](THIRD
 ## License
 
 No open-source license has been applied. Unless a license is added by the project owner, the source is not granted an open-source reuse license. Third-party notices remain applicable to their respective libraries.
+
+### V17 cursor interaction
+Move your mouse across the opening 3D stage: the complete LUMIXOR phone-camera assembly tilts on both axes, the camera viewpoint shifts with parallax, and the eleven technical field-note planes orbit with the pointer. Drag on the model for the existing manual inspection control. The optical teardown remains scroll-driven.

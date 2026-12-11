@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUMIXOR | A Real External Camera for Your Phone</title>
+<meta name="description" content="Explore LUMIXOR: an independent external-camera concept for smartphones, with its own sensor, optics and a three-point mounting study.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#070A14">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'">
+<link rel="canonical" href="https://lumixor.example/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=Bebas+Neue&family=Imprima&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LUMIXOR">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="LUMIXOR | A Real External Camera for Your Phone">
+<meta property="og:description" content="Meet the LUMIXOR concept: an independent camera module designed to work with your smartphone. More than a lens. A new perspective.">
+<meta property="og:url" content="https://lumixor.example/">
+<meta property="og:image" content="https://lumixor.example/assets/lumixor-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LUMIXOR external camera with a refined satin titanium faceplate, graphite chassis, clean lens detailing and spring-loaded grips mounted to a natural-silver smartphone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LUMIXOR | A Real External Camera for Your Phone">
+<meta name="twitter:description" content="An independent external-camera concept with its own sensor and optics, a three-point spring mount and an interactive optical assembly.">
+<meta name="twitter:image" content="https://lumixor.example/assets/lumixor-social.jpg">
+<meta name="twitter:image:alt" content="LUMIXOR external camera with a refined satin titanium faceplate, graphite chassis, clean lens detailing and spring-loaded grips mounted to a natural-silver smartphone">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lumixor.example/#organization","name":"LUMIXOR","url":"https://lumixor.example/","logo":{"@type":"ImageObject","url":"https://lumixor.example/assets/lumixor-mark.png","width":512,"height":512},"description":"LUMIXOR is a product concept for a compact external camera designed to pair with a smartphone. Its hardware, compatibility and specifications are under development."},{"@type":"WebSite","@id":"https://lumixor.example/#website","url":"https://lumixor.example/","name":"LUMIXOR","publisher":{"@id":"https://lumixor.example/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://lumixor.example/#webpage","url":"https://lumixor.example/","name":"LUMIXOR | A Real External Camera for Your Phone","description":"Explore LUMIXOR: an independent external-camera concept for smartphones, with its own sensor, optics and a three-point mounting study.","isPartOf":{"@id":"https://lumixor.example/#website"},"about":{"@id":"https://lumixor.example/#organization"},"inLanguage":"en"},{"@type":"Product","@id":"https://lumixor.example/#product","name":"LUMIXOR External Camera Concept","description":"A proposed compact external camera module with its own sensor and optics, a three-point adjustable mounting concept and planned smartphone connectivity. This is a development concept, not an available retail product; performance and compatibility are not yet validated.","category":"External smartphone camera concept","brand":{"@id":"https://lumixor.example/#organization"},"image":"https://lumixor.example/assets/lumixor-social.jpg"}]}</script>
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/lumixor.css">
+<link rel="stylesheet" href="assets/main-motion.css">
+<link rel="stylesheet" href="assets/motion-lab.css">
+<link rel="stylesheet" href="assets/v16.css"></head><body>
+<div class="site-loader" id="site-loader" aria-hidden="true"><div class="loader-meta"><span>LUMIXOR / PRODUCT STUDY</span><span>V16 — FIELD NOTES</span></div><div class="loader-number"><span id="loader-number">00</span><small>%</small></div><div class="loader-track"><i id="loader-fill"></i></div><p>AN INDEPENDENT CAMERA FOR YOUR PHONE.</p></div>
+<div class="page-progress" id="page-progress" aria-hidden="true"><i></i></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="track"></div><div class="frame" id="fr">
+<div class="bgs" id="bgs"><div class="bg bg-travel on"></div><div class="bg bg-creator"></div><div class="bg bg-street"></div><div class="bg bg-macro"></div><div class="bg bg-night"></div></div>
+<canvas id="gl" role="img" aria-label="Interactive 3D concept model of LUMIXOR. Scroll to inspect the phone-mounted LUMIXOR camera. The optical train separates into twenty named components and reassembles in reverse." aria-describedby="drag-hint"></canvas><div class="product-sweep" id="product-sweep" aria-hidden="true"></div><img class="fb" data-src="assets/lumixor-fallback.webp" alt="Concept render of the LUMIXOR external camera mounted on a natural-titanium smartphone, with a matte graphite camera body, dark machined lens rings, cool translucent optical glass, visible spring grippers and a bottom USB-C connection" />
+<header class="hdr"><a class="logo" href="#product-story" data-go="0" aria-label="LUMIXOR — return to opening">LUMI<b>X</b>OR</a><nav class="nav" aria-label="Primary"><a href="#product-story" data-go="0">Product Story</a><a href="#applications" data-go="1">Applications</a><a href="#system">The System</a><a href="#motion-lab">Optical Lab</a><button class="br" data-brief>Concept brief</button><button class="nav-kit" data-kit data-magnetic><span>Build a kit</span><b id="kit-count-nav">0</b><i data-lucide="arrow-up-right"></i></button></nav><button class="burger" id="bg" aria-label="Open menu" aria-expanded="false" aria-controls="mn">☰</button></header>
+<div class="menu" id="mn"><a href="#product-story" data-go="0">Product Story</a><a href="#applications" data-go="1">Applications</a><a href="#system">The System</a><a href="#motion-lab">Optical Lab</a><button data-brief>Concept brief</button><button data-kit>Build a kit <span id="kit-count-mobile">0</span> <i data-lucide="arrow-up-right"></i></button></div>
+<div class="ov" id="product-story"><div id="cp">
+<p class="eyebrow" id="eb" aria-label="Independent optics. A new perspective.">INDEPENDENT OPTICS / OWN SENSOR</p>
+<h1><span class="ln"><i class="delay-150">Beyond</i></span><span class="ln"><i class="delay-300">the phone.</i></span></h1>
+<p class="lede fi delay-550">A real external camera with its own sensor and optical system. Designed to attach to your smartphone, then let the phone become your viewfinder and controller.</p>
+<div class="hero-actions fi delay-700"><a class="hero-link" href="#system" data-magnetic>Explore the system <i data-lucide="arrow-down-right"></i></a><button class="hero-kit" type="button" data-kit data-magnetic>Add to concept kit <i data-lucide="plus"></i></button></div>
+<ul class="chips fi delay-700"><li>Independent sensor &amp; optics</li><li>Three-point spring mount</li><li>USB-C data link / planned</li></ul>
+</div></div>
+<div class="bar" id="bar"><span class="scroll-mouse" aria-hidden="true"><i></i></span><span>Scroll to explore</span></div>
+<aside class="story-rail" id="story-rail" aria-label="Optical breakdown progress">
+  <div class="story-rail-heading">OPTICAL TRAIN / 20 PARTS</div>
+  <div class="story-rail-track" aria-hidden="true"><i id="story-rail-fill"></i></div>
+  <div class="story-rail-steps"><span>ASSEMBLED</span><span>EXPLODED</span><span>REASSEMBLED</span></div>
+</aside>
+<div class="drag-hint" id="drag-hint" aria-hidden="true"><span class="drag-hint-icon">↔</span><span>DRAG TO INSPECT</span></div>
+<div class="system-annotations" id="system-annotations" aria-hidden="true">
+  <svg class="component-leaders" id="system-leaders" preserveAspectRatio="none" aria-hidden="true">
+    <polyline id="line-phone"/><polyline id="line-camera-body"/><polyline id="line-grip-left"/><polyline id="line-grip-right"/><polyline id="line-bottom-support"/><polyline id="line-usb"/>
+  </svg>
+  <div class="component-tag" id="tag-phone"><small>01 / DEVICE</small><b>Smartphone chassis</b><em>Natural titanium enclosure</em></div>
+  <div class="component-tag" id="tag-camera-body"><small>02 / CAMERA</small><b>LUMIXOR housing</b><em>Independent camera body</em></div>
+  <div class="component-tag" id="tag-grip-left"><small>03 / MOUNT</small><b>Left spring gripper</b><em>Padded sliding jaw</em></div>
+  <div class="component-tag" id="tag-grip-right"><small>04 / MOUNT</small><b>Right spring gripper</b><em>Compression spring + rail</em></div>
+  <div class="component-tag" id="tag-bottom-support"><small>05 / SUPPORT</small><b>Bottom stabiliser</b><em>Mechanical load support</em></div>
+  <div class="component-tag" id="tag-usb"><small>06 / CONNECTION</small><b>USB-C data connector</b><em>Strain-relieved link</em></div>
+</div>
+<div class="optical-annotations" id="optical-annotations" aria-hidden="true">
+  <svg class="optical-leaders" id="optical-leaders" preserveAspectRatio="none" aria-hidden="true">
+    <polyline id="leader-front"/><polyline id="leader-front-barrel"/><polyline id="leader-spacer"/><polyline id="leader-glass-a"/><polyline id="leader-inner-glass"/><polyline id="leader-glass-mid"/><polyline id="leader-glass-rear"/><polyline id="leader-correction"/><polyline id="leader-focus"/><polyline id="leader-inner-barrel"/><polyline id="leader-helicoid-collar"/><polyline id="leader-bearing"/><polyline id="leader-rear-spacer"/><polyline id="leader-inner-retainers"/><polyline id="leader-iris"/><polyline id="leader-rear-retainer"/><polyline id="leader-contact-pack"/><polyline id="leader-sensor"/><polyline id="leader-contacts"/><polyline id="leader-scale"/>
+  </svg>
+  <div class="optical-tag" id="tag-front"><small>01 / FRONT CELL</small><b>Front retaining ring</b><em>Locks the front optical group</em></div>
+  <div class="optical-tag" id="tag-front-barrel"><small>02 / OUTER BARREL</small><b>Front barrel sleeve</b><em>Guides the front optical cell</em></div>
+  <div class="optical-tag" id="tag-spacer"><small>03 / CELL SPACING</small><b>Optical cell spacer</b><em>Sets the axial glass spacing</em></div>
+  <div class="optical-tag" id="tag-glass-a"><small>04 / OPTIC 01</small><b>Front glass element</b><em>Curved multi-coated lens</em></div>
+  <div class="optical-tag" id="tag-inner-glass"><small>05 / OPTIC 02</small><b>Inner coated element</b><em>Subtle anti-reflective surface</em></div>
+  <div class="optical-tag" id="tag-glass-mid"><small>06 / OPTIC 03</small><b>Intermediate glass group</b><em>Corrective optical element</em></div>
+  <div class="optical-tag" id="tag-glass-rear"><small>07 / OPTIC 04</small><b>Rear glass element</b><em>Rear refractive group</em></div>
+  <div class="optical-tag" id="tag-correction"><small>08 / CORRECTION</small><b>Inner correction elements</b><em>Paired internal glass elements</em></div>
+  <div class="optical-tag" id="tag-focus"><small>09 / FOCUS</small><b>Focus helicoid sleeve</b><em>Threaded focus travel</em></div>
+  <div class="optical-tag" id="tag-inner-barrel"><small>10 / INNER BARREL</small><b>Inner helicoid barrel</b><em>Guides the optical cell</em></div>
+  <div class="optical-tag" id="tag-helicoid-collar"><small>11 / HELICOID STOP</small><b>Shoulder collar</b><em>Controls sleeve travel</em></div>
+  <div class="optical-tag" id="tag-bearing"><small>12 / BEARING</small><b>Focus bearing ring</b><em>Supports smooth rotation</em></div>
+  <div class="optical-tag" id="tag-rear-spacer"><small>13 / REAR SPACER</small><b>Rear spacer ring</b><em>Sets rear optical spacing</em></div>
+  <div class="optical-tag" id="tag-inner-retainers"><small>14 / RETAINING SET</small><b>Internal retaining collars</b><em>Holds the optical groups in line</em></div>
+  <div class="optical-tag" id="tag-iris"><small>15 / APERTURE</small><b>Seven-blade diaphragm</b><em>Variable aperture cassette</em></div>
+  <div class="optical-tag" id="tag-rear-retainer"><small>16 / REAR CELL</small><b>Rear retaining lip</b><em>Captures the optical assembly</em></div>
+  <div class="optical-tag" id="tag-contact-pack"><small>17 / INTERFACE</small><b>Rear contact pack</b><em>Carries the sensor connection</em></div>
+  <div class="optical-tag" id="tag-sensor"><small>18 / IMAGE PLANE</small><b>Sensor carrier plate</b><em>Supports the image sensor plane</em></div>
+  <div class="optical-tag" id="tag-contacts"><small>19 / ELECTRICAL</small><b>Electronic contact pins</b><em>Signal and power interconnect</em></div>
+  <div class="optical-tag" id="tag-scale"><small>20 / INDEX SCALE</small><b>Lens scale and index marks</b><em>Alignment and focus references</em></div>
+</div>
+<svg class="component-spotlight-leader" id="component-spotlight-leader" aria-hidden="true" preserveAspectRatio="none">
+  <polyline id="component-spotlight-line" points="" />
+  <circle id="component-spotlight-dot" cx="0" cy="0" r="3" />
+</svg>
+<section class="component-spotlight" id="component-spotlight" aria-hidden="true">
+  <div class="component-spotlight-head"><span id="component-spotlight-kicker">CAMERA SYSTEM</span><span id="component-spotlight-count">01 / 06</span></div>
+  <h2 id="component-spotlight-title">Smartphone chassis</h2>
+  <p id="component-spotlight-detail">Natural titanium enclosure</p>
+  <div class="component-spotlight-progress" aria-hidden="true"><i id="component-spotlight-progress-fill"></i></div>
+</section>
+<button class="component-index-toggle" id="component-index-toggle" type="button" aria-expanded="false" aria-controls="component-index-drawer">
+  <span class="component-index-toggle-dot" aria-hidden="true"></span><span id="component-index-toggle-label">VIEW COMPONENT INDEX</span><b id="component-index-toggle-count">06</b>
+</button>
+<aside class="component-index-drawer" id="component-index-drawer" aria-label="Component index" aria-hidden="true" inert>
+  <div class="component-index-drawer-head"><div><small>COMPONENT REFERENCE</small><h2 id="component-index-title">Camera system</h2></div><button id="component-index-close" type="button" aria-label="Close component index">×</button></div>
+  <div class="component-index-drawer-body">
+<div class="component-catalog component-catalog-system" id="system-catalog" aria-label="Camera and mounting components">
+  <div class="component-catalog-head"><span>CAMERA SYSTEM / 06 COMPONENTS</span><span id="system-stage-readout">01—06</span></div>
+  <ol>
+    <li data-system-item="0"><b>01</b><span>Phone chassis</span></li><li data-system-item="1"><b>02</b><span>Camera housing</span></li><li data-system-item="2"><b>03</b><span>Left spring jaw</span></li><li data-system-item="3"><b>04</b><span>Right spring jaw</span></li><li data-system-item="4"><b>05</b><span>Bottom support</span></li><li data-system-item="5"><b>06</b><span>USB-C connector</span></li>
+  </ol>
+</div>
+<div class="component-catalog component-catalog-optical" id="optical-catalog" aria-label="Twenty named optical assembly components">
+  <div class="component-catalog-head"><span>OPTICAL TRAIN / 20 COMPONENTS</span><span id="optical-stage-readout">01—20</span></div>
+  <ol>
+    <li data-optical-item="0"><b>01</b><span>Front retaining ring</span></li>
+    <li data-optical-item="1"><b>02</b><span>Front barrel sleeve</span></li>
+    <li data-optical-item="2"><b>03</b><span>Optical cell spacer</span></li>
+    <li data-optical-item="3"><b>04</b><span>Front glass element</span></li>
+    <li data-optical-item="4"><b>05</b><span>Inner coated element</span></li>
+    <li data-optical-item="5"><b>06</b><span>Intermediate glass group</span></li>
+    <li data-optical-item="6"><b>07</b><span>Rear glass element</span></li>
+    <li data-optical-item="7"><b>08</b><span>Inner correction elements</span></li>
+    <li data-optical-item="8"><b>09</b><span>Focus helicoid sleeve</span></li>
+    <li data-optical-item="9"><b>10</b><span>Inner helicoid barrel</span></li>
+    <li data-optical-item="10"><b>11</b><span>Helicoid shoulder collar</span></li>
+    <li data-optical-item="11"><b>12</b><span>Focus bearing ring</span></li>
+    <li data-optical-item="12"><b>13</b><span>Rear spacer ring</span></li>
+    <li data-optical-item="13"><b>14</b><span>Internal retaining collars</span></li>
+    <li data-optical-item="14"><b>15</b><span>Seven-blade diaphragm</span></li>
+    <li data-optical-item="15"><b>16</b><span>Rear retaining lip</span></li>
+    <li data-optical-item="16"><b>17</b><span>Rear contact pack</span></li>
+    <li data-optical-item="17"><b>18</b><span>Sensor carrier plate</span></li>
+    <li data-optical-item="18"><b>19</b><span>Electronic contact pins</span></li>
+    <li data-optical-item="19"><b>20</b><span>Lens index scale</span></li>
+  </ol>
+</div>
+  </div>
+</aside>
+<p class="sr-only" id="component-announcement" aria-live="polite" aria-atomic="true"></p>
+<section id="applications" aria-label="Applications"><p class="sr-only" id="applicationAnnouncement" aria-live="polite" aria-atomic="true"></p><div class="wrap"><div class="sel" role="tablist" aria-label="Applications" aria-orientation="vertical"></div><div></div><div class="panel" id="pn" role="tabpanel"><p class="panel-kicker" id="pk"></p><h2 id="pt"></h2><p id="pd"></p><ul id="pf"></ul><button class="btn" id="vd">View Details</button></div></div></section>
+<p class="fine">Concept under development. Design, compatibility, price and specifications are proposed and not validated. No orders or availability offered.</p></div>
+<dialog id="ad" aria-labelledby="at"><h2 id="at"></h2><dl id="al"></dl><p class="dialog-note">Planned compatibility depends on USB data support, operating system, power and the final app.</p><button class="btn" id="ac">Close</button></dialog>
+<dialog id="bd" aria-labelledby="bt"><h2 id="bt">Concept brief</h2><p>LUMIXOR is a product concept for a compact external camera with its own sensor and optics. The mounting mechanism, electronics, software, compatibility and final specifications remain under development and have not been validated.</p><button class="btn" id="bc">Close</button></dialog>
+
+<main class="brand-page" id="brand-page">
+  <header class="brand-nav">
+    <a class="brand-wordmark" href="#product-story" aria-label="Back to LUMIXOR product"><span>LUMI</span><b>X</b><span>OR</span></a>
+    <nav aria-label="Product sections"><a href="#system">The system</a><a href="#field-notes">Field notes</a><a href="#camera-focus">Camera details</a><a href="#workflow">Workflow</a></nav>
+    <button class="brand-nav-kit" data-kit data-magnetic>Build a kit <span id="kit-count-page">0</span><i data-lucide="arrow-up-right"></i></button>
+  </header>
+
+  <section class="manifesto section-pad reveal" id="manifesto">
+    <div class="manifesto-top"><p class="eyebrow">01 / THE IDEA</p><span class="manifesto-index">PRODUCT STUDY / 2026</span></div>
+    <h2 class="manifesto-line font-display">WE BUILD CAMERAS.<br>NOT PHONE LENSES.</h2>
+    <div class="manifesto-bottom"><p class="manifesto-serif font-serif">A second camera. A new point of view.</p><p class="body-copy">LUMIXOR is imagined as a complete, independent camera module — its own sensor, lens and image-making hardware, connected to a phone that becomes the screen and controller.</p></div>
+  </section>
+
+  <section class="system-section section-pad" id="system">
+    <div class="section-heading reveal"><div><p class="eyebrow">02 / THE SYSTEM</p><h2>One camera.<br><em>Built as a system.</em></h2></div><p class="body-copy">Every part has a job: the optics form the image, the mount carries the load, and the phone handles the viewfinder and control experience.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card feature-card-wide reveal"><div class="feature-art art-camera"><img src="assets/lumixor-fallback.webp" alt="LUMIXOR external camera mounted to a titanium smartphone" loading="lazy"><span class="art-corner">LUMIXOR / 001</span></div><div class="feature-card-meta"><span class="catalogue">01</span><span>THE CORE UNIT</span></div><h3>An independent camera.</h3><p>A proposed imaging unit with its own sensor and optical train — not an add-on lens for the phone's existing camera.</p><button class="text-action" data-kit>Add to concept kit <i data-lucide="arrow-up-right"></i></button></article>
+      <article class="feature-card reveal"><div class="feature-art art-optics"><div class="optic-stack"><i></i><i></i><i></i><b></b></div><span class="art-caption">OPTICAL AXIS / A—A</span></div><div class="feature-card-meta"><span class="catalogue">02</span><span>OPTICAL TRAIN</span></div><h3>Glass, aligned.</h3><p>A compact lens assembly with retaining rings, glass elements, an aperture and a sensor plane.</p><a class="text-action" href="#optical-bench">Explore the optical lab <i data-lucide="arrow-up-right"></i></a></article>
+      <article class="feature-card reveal"><div class="feature-art art-mount"><div class="mount-phone"></div><div class="mount-camera"></div><div class="mount-jaw left"></div><div class="mount-jaw right"></div><div class="mount-bottom"></div><span class="art-caption">THREE-POINT HOLD / STUDY</span></div><div class="feature-card-meta"><span class="catalogue">03</span><span>MECHANICAL MOUNT</span></div><h3>Held by the frame.</h3><p>Three adjustable spring-loaded contact points are intended to carry the camera securely without loading the USB-C connector.</p><a class="text-action" href="#grip-stage">Inspect the mount <i data-lucide="arrow-up-right"></i></a></article>
+      <article class="feature-card reveal"><div class="feature-art art-usbc"><div class="usb-phone"></div><div class="usb-line"></div><div class="usb-plug"><i></i></div><span class="art-caption">DATA LINK / NOT A SUPPORT</span></div><div class="feature-card-meta"><span class="catalogue">04</span><span>CONNECTION</span></div><h3>Connected by USB-C.</h3><p>A planned wired data path for low-latency preview and control, subject to device and software compatibility.</p><button class="text-action" data-kit>Add connection to kit <i data-lucide="plus"></i></button></article>
+      <article class="feature-card reveal"><div class="feature-art art-viewfinder"><div class="viewfinder-phone"><div class="viewfinder-scene"><i></i><b></b><span></span></div><div class="viewfinder-controls"><i></i><b></b><i></i></div></div><span class="art-caption">PHONE / VIEWFINDER + CONTROL</span></div><div class="feature-card-meta"><span class="catalogue">05</span><span>COMPANION EXPERIENCE</span></div><h3>Your phone, in control.</h3><p>A companion app is intended to provide live preview and core camera controls. The app is still a design direction.</p><a class="text-action" href="#workflow">See the workflow <i data-lucide="arrow-up-right"></i></a></article>
+      <article class="feature-card reveal"><div class="feature-art art-magnetic"><div class="mag-ring"><i></i><b></b></div><span class="mag-label">MAGNETIC OPTION</span><span class="art-caption">ADAPTER / COMPATIBILITY STUDY</span></div><div class="feature-card-meta"><span class="catalogue">06</span><span>ATTACHMENT OPTIONS</span></div><h3>More than one way to attach.</h3><p>A magnetic option is being explored for compatible phones, alongside a universal mechanical grip concept.</p><button class="text-action" data-kit>Save attachment options <i data-lucide="plus"></i></button></article>
+    </div>
+  </section>
+
+  <section class="crate-scroll" id="field-notes" aria-label="LUMIXOR system field notes" data-crate-parent>
+    <div class="crate-sticky">
+      <div class="crate-topline"><div><p class="eyebrow">03 / FIELD NOTES</p><h2>Look closer.<br><em>Move through the system.</em></h2></div><div class="crate-progress"><span>01</span><i><b id="crate-progress-fill"></b></i><span>08</span></div></div>
+      <div class="crate-viewport"><div class="crate-track" id="crate-track">
+        <article class="crate-card crate-card-one"><div class="crate-card-art"><img src="assets/lumixor-fallback.webp" alt="LUMIXOR mounted camera concept" loading="lazy"></div><div class="crate-card-info"><span class="catalogue">LX—001</span><span>CORE UNIT</span></div><h3>The independent camera.</h3><p>Its own sensor. Its own optics. One compact module.</p></article>
+        <article class="crate-card crate-card-two"><div class="crate-card-art"><div class="crate-orbit-art"><i></i><i></i><i></i><b></b></div></div><div class="crate-card-info"><span class="catalogue">LX—002</span><span>OPTICS</span></div><h3>One optical axis.</h3><p>Glass, diaphragm, focus hardware and image plane in sequence.</p></article>
+        <article class="crate-card crate-card-three"><div class="crate-card-art"><div class="crate-body-art"><i></i><b></b></div></div><div class="crate-card-info"><span class="catalogue">LX—003</span><span>HOUSING</span></div><h3>Graphite, quietly finished.</h3><p>A restrained satin-metal and dark graphite material direction.</p></article>
+        <article class="crate-card crate-card-four"><div class="crate-card-art"><div class="crate-grip-art"><i></i><i></i><b></b></div></div><div class="crate-card-info"><span class="catalogue">LX—004</span><span>MOUNT</span></div><h3>Three points of contact.</h3><p>Adjustable spring jaws and a bottom stabiliser support the unit.</p></article>
+        <article class="crate-card crate-card-five"><div class="crate-card-art"><div class="crate-port-art"><i></i><b></b></div></div><div class="crate-card-info"><span class="catalogue">LX—005</span><span>USB-C</span></div><h3>Data, not structure.</h3><p>The connector is a planned data link — not a camera support.</p></article>
+        <article class="crate-card crate-card-six"><div class="crate-card-art"><div class="crate-screen-art"><i></i><b></b><span></span></div></div><div class="crate-card-info"><span class="catalogue">LX—006</span><span>VIEWFINDER</span></div><h3>The phone stays useful.</h3><p>Preview and control are intended to happen on the phone.</p></article>
+        <article class="crate-card crate-card-seven"><div class="crate-card-art"><div class="crate-sensor-art"><i></i><b></b><span></span></div></div><div class="crate-card-info"><span class="catalogue">LX—007</span><span>IMAGE PLANE</span></div><h3>Sensor at the end.</h3><p>The optical system is designed around a separate sensor plane.</p></article>
+        <article class="crate-card crate-card-eight"><div class="crate-card-art"><div class="crate-frame-art"><i></i><b></b><span></span></div></div><div class="crate-card-info"><span class="catalogue">LX—008</span><span>WORKFLOW</span></div><h3>Attach. Preview. Create.</h3><p>A concept for a more deliberate camera workflow on the move.</p></article>
+      </div></div>
+      <div class="crate-bottomline"><span>SCROLL TO MOVE THROUGH THE SYSTEM</span><span>DESIGN STUDIES / 001—008</span></div>
+    </div>
+  </section>
+
+  <section class="camera-focus-scroll" id="camera-focus" data-focus-parent>
+    <div class="camera-focus-sticky" id="focus-panel">
+      <div class="focus-glow"></div>
+      <div class="focus-content"><div class="focus-copy reveal"><p class="eyebrow">04 / THE CAMERA, IN DETAIL</p><h2>Designed around<br><em>the image.</em></h2><p class="body-copy">The goal is a portable camera with a coherent optical and mechanical architecture. The numbers below describe the current design direction, not validated specifications.</p><a class="text-action" href="#optical-bench">Open the optical sequence <i data-lucide="arrow-up-right"></i></a></div>
+        <div class="focus-product" style="--p:0"><img src="assets/lumixor-fallback.webp" alt="LUMIXOR concept camera mounted on a natural titanium smartphone" loading="lazy"><span>FORM STUDY / GRAPHITE + NATURAL TITANIUM</span></div>
+        <div class="focus-specs"><p class="eyebrow">CURRENT DESIGN DIRECTION</p><dl><div><dt>Imaging</dt><dd>Independent sensor</dd></div><div><dt>Optics</dt><dd>Integrated optical train</dd></div><div><dt>Mount</dt><dd>Three-point spring grip</dd></div><div><dt>Connection</dt><dd>USB-C data link / planned</dd></div><div><dt>Status</dt><dd>Concept under development</dd></div></dl><small>Final sensor, lens, dimensions, power and compatibility remain to be engineered and tested.</small></div>
+      </div>
+      <div class="focus-index"><span>05</span><span>ENGINEERING DIRECTION / NOT TO SCALE</span></div>
+    </div>
+  </section>
+
+  <section class="workflow-section section-pad" id="workflow">
+    <aside class="workflow-aside reveal"><p class="eyebrow">05 / THE WORKFLOW</p><h2>Made to work<br><em>with your phone.</em></h2><p class="body-copy">The phone is the interface. The LUMIXOR module is the camera. The connection between them is designed to stay simple.</p><span class="workflow-aside-note">A PROPOSED USER FLOW / 001</span></aside>
+    <div class="workflow-list">
+      <article class="workflow-row reveal"><span class="catalogue">01</span><div><h3>Attach</h3><p>Position the camera with the adjustable spring-loaded mount or a compatible magnetic option.</p></div><i data-lucide="move"></i></article>
+      <article class="workflow-row reveal"><span class="catalogue">02</span><div><h3>Connect</h3><p>Use the planned USB-C data link to connect the camera module to a supported phone.</p></div><i data-lucide="cable"></i></article>
+      <article class="workflow-row reveal"><span class="catalogue">03</span><div><h3>Preview</h3><p>Use the companion app concept as a live viewfinder and camera control surface.</p></div><i data-lucide="scan-eye"></i></article>
+      <article class="workflow-row reveal"><span class="catalogue">04</span><div><h3>Create</h3><p>Frame, focus and capture through the independent camera system — with the phone beside it.</p></div><i data-lucide="aperture"></i></article>
+    </div>
+  </section>
+
+  <section class="principles-section section-pad" id="principles">
+    <div class="principles-head reveal"><p class="eyebrow">06 / WHAT MATTERS</p><h2>A few things<br><em>we won't compromise.</em></h2></div>
+    <div class="principle-slider" id="principle-slider" aria-live="polite">
+      <article class="principle-slide is-active"><span class="catalogue">01 / INDEPENDENCE</span><h3>It must be a real camera.</h3><p>Its own sensor and optics are the point. LUMIXOR is not a decorative lens attachment.</p></article>
+      <article class="principle-slide"><span class="catalogue">02 / MECHANICS</span><h3>The mount carries the load.</h3><p>The spring grips and bottom support are designed to hold the camera. USB-C is reserved for data.</p></article>
+      <article class="principle-slide"><span class="catalogue">03 / CLARITY</span><h3>Keep the experience simple.</h3><p>A compact camera, a direct connection and a phone app that stays focused on making the shot.</p></article>
+      <div class="principle-controls"><div class="principle-dots"><button class="principle-dot is-active" type="button" aria-label="Show principle 1" aria-current="true"><i></i></button><button class="principle-dot" type="button" aria-label="Show principle 2"><i></i></button><button class="principle-dot" type="button" aria-label="Show principle 3"><i></i></button></div><span>03 / DESIGN PRINCIPLES</span></div>
+    </div>
+  </section>
+
+  <section class="concept-status section-pad reveal" id="concept-status"><p class="eyebrow">A NOTE ON DEVELOPMENT</p><h2>A product concept.<br><em>Not a retail product yet.</em></h2><p class="body-copy">LUMIXOR's industrial design, optical architecture, electronics, app, compatibility, cost and manufacturing route are still being developed. Visuals and interactions on this page communicate a direction; they are not proof of a working prototype or final specifications.</p><button class="text-action" data-brief>Read the concept brief <i data-lucide="arrow-up-right"></i></button></section>
+
+  
+</main>
+
+<main class="motion-lab" id="motion-lab" aria-labelledby="ml-title">
+  <header class="ml-header">
+    <a class="ml-brand" href="#product-story" data-go="0" aria-label="LUMIXOR — return to product story"><span class="ml-brand-mark" aria-hidden="true">L</span><span>LUMIXOR <small>/ MOTION STUDIO</small></span></a>
+    <nav class="ml-nav" aria-label="Motion studio navigation">
+      <a href="#optical-bench">Optical sequence</a>
+      <a href="#motion-studies">Motion studies</a>
+      <a href="#applications" data-go="1">Applications</a>
+    </nav>
+    <a class="ml-back" href="#product-story" data-go="0">Back to product <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <section class="ml-hero ml-wrap">
+    <div class="ml-hero-copy ml-reveal">
+      <p class="ml-kicker"><span class="ml-kicker-dot"></span> THE LUMIXOR MOTION SYSTEM <span class="ml-index">/ 01—04</span></p>
+      <h2 id="ml-title">Precision,<br><em>in motion.</em></h2>
+      <p class="ml-lede">A camera is a sequence of carefully aligned parts. Explore the optics, the mechanical grip and the motion language behind LUMIXOR.</p>
+      <div class="ml-actions">
+        <a class="ml-button ml-button-primary" href="#optical-bench">Explore the optical sequence <span aria-hidden="true">↘</span></a>
+        <a class="ml-text-link" href="#motion-studies">View motion studies <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="ml-hero-meta"><span>INDEPENDENT CAMERA</span><span>OPTICAL SYSTEM 01</span><span>INTERACTIVE STUDIES</span></div>
+    </div>
+    <div class="ml-hero-art ml-reveal" aria-hidden="true">
+      <div class="ml-orbit ml-orbit-a"></div><div class="ml-orbit ml-orbit-b"></div>
+      <div class="ml-hero-core"><div class="ml-core-ring ml-core-ring-outer"></div><div class="ml-core-ring ml-core-ring-mid"></div><div class="ml-core-glass"></div><div class="ml-core-iris"></div><span class="ml-core-mark">LUMIXOR OPTICS</span></div>
+      <span class="ml-art-label ml-art-label-top">OPTICAL TRAIN / CONCEPT <i></i></span>
+      <span class="ml-art-label ml-art-label-right">FOCUS / IRIS / GLASS</span>
+      <span class="ml-art-label ml-art-label-bottom">ASSEMBLY SEQUENCE — 001</span>
+      <svg class="ml-hero-path" viewBox="0 0 640 500" aria-hidden="true"><path d="M42 360 C145 320 185 118 330 142 S493 282 605 92"/><circle cx="42" cy="360" r="4"/><circle cx="605" cy="92" r="4"/></svg>
+    </div>
+    <div class="ml-hero-scroll"><span>SCROLL TO EXPLORE</span><i></i></div>
+  </section>
+
+  <section class="ml-capabilities ml-wrap" aria-label="Motion capabilities">
+    <div class="ml-section-head ml-reveal"><p class="ml-kicker">A SYSTEM OF SMALL MOVEMENTS</p><h3>Every movement<br>has a purpose.</h3><p>Use the controls below to explore how the visual language of the product can communicate precision without distracting from the camera itself.</p></div>
+    <div class="ml-capability-grid">
+      <article class="ml-capability ml-reveal"><span class="ml-cap-no">01</span><div class="ml-cap-icon ml-icon-timeline" aria-hidden="true"><i></i><i></i><i></i><b></b></div><h4>Timeline choreography</h4><p>Synchronise glass, diaphragm and focus hardware in one reversible optical sequence.</p><span class="ml-cap-foot">SEQUENCE / SYNC</span></article>
+      <article class="ml-capability ml-reveal"><span class="ml-cap-no">02</span><div class="ml-cap-icon ml-icon-stagger" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h4>Staggered elements</h4><p>Reveal the optical stack in a measured order, one precision component at a time.</p><span class="ml-cap-foot">OPTICS / CASCADE</span></article>
+      <article class="ml-capability ml-reveal"><span class="ml-cap-no">03</span><div class="ml-cap-icon ml-icon-spring" aria-hidden="true"><i></i><b></b><i></i></div><h4>Spring response</h4><p>Show the feel of a mechanical grip with controlled travel and a soft settling response.</p><span class="ml-cap-foot">MOUNT / RESPONSE</span></article>
+    </div>
+  </section>
+
+  <section class="ml-optical-section" id="optical-bench" aria-labelledby="optical-title">
+    <div class="ml-wrap">
+      <div class="ml-section-head ml-reveal ml-optical-intro"><p class="ml-kicker">02 / OPTICAL ASSEMBLY</p><h3 id="optical-title">One axis.<br><em>Every element.</em></h3><p>Scrub through a conceptual optical assembly. The front retaining group, glass elements, diaphragm, focus helicoid and rear sensor carrier separate along the optical axis, then return to alignment.</p></div>
+      <div class="ml-optical-card ml-reveal">
+        <div class="ml-optical-visual">
+          <div class="ml-visual-topline"><span>OPTICAL BENCH <b>—</b> A–A</span><span id="optic-state">ASSEMBLED / READY</span></div>
+          <svg class="ml-optic-svg" viewBox="0 0 880 440" role="img" aria-labelledby="optic-svg-title optic-svg-desc">
+            <title id="optic-svg-title">Interactive exploded optical assembly diagram</title>
+            <desc id="optic-svg-desc">A circular camera lens assembly with independently moving front retaining ring, curved glass elements, seven-blade diaphragm, focus helicoid and rear sensor contact carrier.</desc>
+            <defs>
+              <linearGradient id="metalFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2ded6"/><stop offset=".22" stop-color="#747b7b"/><stop offset=".48" stop-color="#d1ccc2"/><stop offset=".72" stop-color="#3c4447"/><stop offset="1" stop-color="#b3aea5"/></linearGradient>
+              <linearGradient id="graphiteFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#41484b"/><stop offset=".5" stop-color="#171c1f"/><stop offset="1" stop-color="#080b0d"/></linearGradient>
+              <radialGradient id="glassOptic" cx="35%" cy="28%" r="78%"><stop offset="0" stop-color="#dce5e1" stop-opacity=".86"/><stop offset=".18" stop-color="#9eb8b9" stop-opacity=".56"/><stop offset=".39" stop-color="#637b7e" stop-opacity=".5"/><stop offset=".64" stop-color="#263a3e" stop-opacity=".82"/><stop offset="1" stop-color="#090d10" stop-opacity=".98"/></radialGradient>
+              <linearGradient id="glassEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8e3df" stop-opacity=".9"/><stop offset=".35" stop-color="#90a5a6" stop-opacity=".35"/><stop offset=".7" stop-color="#d6ddd9" stop-opacity=".78"/><stop offset="1" stop-color="#596b6d" stop-opacity=".5"/></linearGradient>
+              <linearGradient id="sensorSurface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#596165"/><stop offset="1" stop-color="#151a1d"/></linearGradient>
+              <filter id="opticShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+            </defs>
+            <g class="ml-axis-guides"><path d="M55 220 H826"/><path d="M100 204 V236 M210 204 V236 M320 204 V236 M430 204 V236 M540 204 V236 M650 204 V236 M760 204 V236"/><text x="60" y="256">OBJECT SIDE</text><text x="750" y="256">SENSOR PLANE</text></g>
+            <ellipse cx="440" cy="366" rx="284" ry="17" class="ml-optic-shadow" filter="url(#opticShadow)"/>
+            <g id="optic-housing" class="ml-optic-part">
+              <circle cx="440" cy="204" r="137" fill="url(#graphiteFace)" stroke="#050809" stroke-width="8"/>
+              <circle cx="440" cy="204" r="124" fill="none" stroke="#626b6d" stroke-width="2"/>
+              <circle cx="440" cy="204" r="111" fill="none" stroke="#151a1d" stroke-width="10"/>
+              <circle cx="440" cy="204" r="96" fill="none" stroke="#a5a69e" stroke-opacity=".42" stroke-width="1.5"/>
+              <circle cx="440" cy="204" r="73" fill="#070a0c" stroke="#3f494c" stroke-width="2"/>
+              <path d="M322 116 A146 146 0 0 1 512 81" fill="none" stroke="#e2ded6" stroke-opacity=".3" stroke-width="2"/>
+              <text x="440" y="82" text-anchor="middle" class="ml-engrave">LUMIXOR OPTICS</text>
+              <text x="440" y="335" text-anchor="middle" class="ml-engrave ml-engrave-small">PRECISION OPTICAL MODULE</text>
+            </g>
+            <g id="optic-helicoid" class="ml-optic-part">
+              <circle cx="440" cy="204" r="157" fill="none" stroke="url(#metalFront)" stroke-width="16"/>
+              <circle cx="440" cy="204" r="148" fill="none" stroke="#161b1e" stroke-width="3"/>
+              <circle cx="440" cy="204" r="166" fill="none" stroke="#747d7d" stroke-width="2" stroke-dasharray="2 5"/>
+              <g class="ml-helicoid-teeth" fill="#aeb1aa"><path d="M438 32h4v12h-4z"/><path d="M438 364h4v12h-4z"/><path d="M268 202h12v4h-12z"/><path d="M600 202h12v4h-12z"/><path d="M320 82l-3-3 9-9 3 3z"/><path d="M551 321l3 3 9-9-3-3z"/><path d="M552 80l3-3 9 9-3 3z"/><path d="M318 322l-3 3-9-9 3-3z"/></g>
+            </g>
+            <g id="optic-front-ring" class="ml-optic-part">
+              <circle cx="440" cy="204" r="115" fill="url(#graphiteFace)" stroke="url(#metalFront)" stroke-width="11"/>
+              <circle cx="440" cy="204" r="101" fill="none" stroke="#0a0d0f" stroke-width="8"/>
+              <circle cx="440" cy="204" r="90" fill="none" stroke="#838b89" stroke-width="1.6" stroke-dasharray="1.8 3.3"/>
+              <circle cx="440" cy="204" r="82" fill="none" stroke="#242c2f" stroke-width="7"/>
+              <path d="M366 145 Q440 94 514 145" fill="none" stroke="#e4e8e1" stroke-opacity=".46" stroke-width="3"/>
+            </g>
+            <g id="optic-glass-a" class="ml-optic-part">
+              <ellipse cx="440" cy="204" rx="68" ry="88" fill="url(#glassOptic)" fill-opacity=".72" stroke="url(#glassEdge)" stroke-width="4"/>
+              <ellipse cx="440" cy="204" rx="56" ry="74" fill="none" stroke="#d8e5e1" stroke-opacity=".32" stroke-width="2"/>
+              <ellipse cx="440" cy="204" rx="31" ry="43" fill="none" stroke="#a9bec0" stroke-opacity=".45" stroke-width="1.5"/>
+              <path d="M399 154 Q420 124 457 141" fill="none" stroke="#edf4ef" stroke-opacity=".55" stroke-width="4"/>
+            </g>
+            <g id="optic-iris" class="ml-optic-part">
+              <circle cx="440" cy="204" r="62" fill="#111719" stroke="#778182" stroke-width="3"/>
+              <g fill="#30383a" stroke="#a5aaa4" stroke-width="1.2">
+                <path d="M440 151 Q475 154 488 182 Q466 191 451 216 Q436 197 440 151Z"/>
+                <path d="M490 176 Q507 209 486 238 Q465 222 438 216 Q456 197 490 176Z"/>
+                <path d="M485 241 Q454 263 424 250 Q429 227 438 203 Q453 226 485 241Z"/>
+                <path d="M416 255 Q382 237 388 205 Q411 201 440 204 Q423 224 416 255Z"/>
+                <path d="M388 198 Q385 163 415 150 Q431 169 440 204 Q416 188 388 198Z"/>
+                <path d="M424 148 Q452 137 473 160 Q460 182 440 204 Q437 176 424 148Z"/>
+                <path d="M389 229 Q367 200 386 171 Q406 181 440 204 Q411 211 389 229Z"/>
+              </g>
+              <circle cx="440" cy="204" r="25" fill="#070a0b" stroke="#bac2bd" stroke-opacity=".6" stroke-width="2"/>
+              <circle cx="440" cy="204" r="9" fill="#64787a" fill-opacity=".55"/>
+            </g>
+            <g id="optic-glass-b" class="ml-optic-part">
+              <ellipse cx="440" cy="204" rx="46" ry="67" fill="url(#glassOptic)" fill-opacity=".88" stroke="url(#glassEdge)" stroke-width="3"/>
+              <ellipse cx="440" cy="204" rx="31" ry="48" fill="none" stroke="#dce7e2" stroke-opacity=".38" stroke-width="2"/>
+              <path d="M415 172 Q436 148 461 165" fill="none" stroke="#eff5ef" stroke-opacity=".65" stroke-width="3"/>
+            </g>
+            <g id="optic-sensor" class="ml-optic-part">
+              <rect x="389" y="151" width="102" height="106" rx="9" fill="url(#sensorSurface)" stroke="#9ba29d" stroke-width="2"/>
+              <rect x="400" y="163" width="80" height="82" rx="5" fill="#0b1013" stroke="#555f61" stroke-width="2"/>
+              <rect x="410" y="173" width="60" height="62" rx="3" fill="#263b40" stroke="#a9bdb9" stroke-opacity=".65" stroke-width="2"/>
+              <path d="M420 183h40M420 194h40M420 205h40M420 216h40" stroke="#91a9aa" stroke-opacity=".22" stroke-width="1"/>
+              <g fill="#c2b9a8"><circle cx="398" cy="160" r="2.5"/><circle cx="482" cy="160" r="2.5"/><circle cx="398" cy="248" r="2.5"/><circle cx="482" cy="248" r="2.5"/></g>
+            </g>
+            <path id="optic-ray" class="ml-optic-ray" d="M95 204 H785"/>
+            <g class="ml-svg-labels"><path d="M440 34V16H548"/><text x="558" y="20">FRONT RETAINER</text><path d="M324 294L247 360H150"/><text x="80" y="365">FOCUS HELICOID</text><path d="M555 142L650 94H773"/><text x="665" y="88">DIAPHRAGM</text><path d="M543 254L630 310H770"/><text x="640" y="326">SENSOR CARRIER</text></g>
+          </svg>
+          <div class="ml-visual-foot"><span>FRONT ELEMENT <i>→</i> IMAGE PLANE</span><span>CONCEPTUAL CUTAWAY / NOT TO SCALE</span></div>
+        </div>
+        <aside class="ml-optical-controls" aria-label="Optical animation controls">
+          <div class="ml-control-head"><span class="ml-kicker">INTERACTIVE SEQUENCE</span><span class="ml-state-pill" id="optic-state-pill">ASSEMBLED</span></div>
+          <h4>Disassemble the optical train.</h4>
+          <p>Move through the assembly by hand, or play the complete sequence. Reverse it to bring every element back onto the optical axis.</p>
+          <div class="ml-range-head"><label for="optic-scrub">SEQUENCE POSITION</label><output id="optic-time" for="optic-scrub">0.00s</output></div>
+          <input class="ml-range" id="optic-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Scrub optical assembly sequence">
+          <div class="ml-range-markers"><span>ASSEMBLED</span><span>SEPARATING</span><span>EXPLODED</span></div>
+          <div class="ml-play-controls"><button class="ml-control-button ml-play" id="optic-play" type="button"><span aria-hidden="true">▶</span> Play</button><button class="ml-control-button" id="optic-reverse" type="button">Reverse</button><button class="ml-control-button ml-reset" id="optic-reset" type="button">Reset</button></div>
+          <ol class="ml-step-list" id="optic-steps">
+            <li class="is-active"><span>01</span> Front retaining group</li>
+            <li><span>02</span> Optical glass elements</li>
+            <li><span>03</span> Diaphragm cassette</li>
+            <li><span>04</span> Focus helicoid</li>
+            <li><span>05</span> Rear sensor carrier</li>
+          </ol>
+          <div class="ml-engine-note"><span class="ml-engine-dot"></span><span id="motion-engine-status">Motion engine loading…</span><span class="ml-engine-version">ANIME.JS 4.5</span></div>
+          <div class="ml-code-card">
+            <div class="ml-code-head"><span>OPTICAL_SEQUENCE.JS</span><button id="copy-optic-code" type="button">Copy code</button></div>
+            <pre><code id="optic-code">const { createTimeline } = anime;
+
+const optical = createTimeline({
+  autoplay: false,
+  defaults: { duration: 760, ease: 'inOut(3)' }
+});
+
+optical
+  .add('#optic-front-ring', { x: -166, y: -5, rotate: -4 }, 0)
+  .add('#optic-glass-a', { x: -94, y: 8, rotate: -2 }, 260)
+  .add('#optic-iris', { y: -14, rotate: 7 }, 650)
+  .add('#optic-glass-b', { x: 92, y: 10, rotate: 3 }, 1020)
+  .add('#optic-helicoid', { x: 166, y: 4, rotate: 4 }, 1380)
+  .add('#optic-sensor', { x: 235 }, 1740);</code></pre>
+            <p class="ml-copy-status" id="copy-status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-studies ml-wrap" id="motion-studies" aria-labelledby="studies-title">
+    <div class="ml-section-head ml-reveal"><p class="ml-kicker">03 / INTERACTION STUDIES</p><h3 id="studies-title">Movement you<br><em>can feel.</em></h3><p>Small interactive studies demonstrate the same choreography principles used across the LUMIXOR product experience.</p></div>
+    <div class="ml-study-grid">
+      <article class="ml-study-card ml-reveal" aria-labelledby="stagger-title">
+        <div class="ml-study-top"><span>STUDY 01 / STAGGER</span><span>OPTICAL STACK</span></div>
+        <div class="ml-stagger-stage" id="stagger-stage" aria-label="Seven optical elements arranged in a staggered sequence">
+          <div class="ml-stagger-part"><i></i></div><div class="ml-stagger-part"><i></i></div><div class="ml-stagger-part"><i></i></div><div class="ml-stagger-part"><i></i></div><div class="ml-stagger-part"><i></i></div><div class="ml-stagger-part"><i></i></div><div class="ml-stagger-part"><i></i></div>
+          <div class="ml-stagger-axis"></div>
+        </div>
+        <div class="ml-study-copy"><h4 id="stagger-title">A measured reveal.</h4><p>Each optical element enters in sequence, with a small offset that makes the assembly easier to read.</p><button class="ml-inline-action" id="stagger-replay" type="button">Replay stagger <span aria-hidden="true">↗</span></button></div>
+      </article>
+      <article class="ml-study-card ml-reveal" aria-labelledby="grip-title">
+        <div class="ml-study-top"><span>STUDY 02 / SPRING</span><span>THREE-POINT MOUNT</span></div>
+        <div class="ml-grip-stage" id="grip-stage" data-state="closed" aria-label="Interactive concept of two spring-loaded side grippers holding a camera body">
+          <div class="ml-grip-phone"><div class="ml-grip-phone-cam"></div></div>
+          <div class="ml-grip-camera"><div class="ml-grip-camera-lens"></div><span>LUMIXOR</span></div>
+          <div class="ml-grip-jaw ml-grip-jaw-left"><i></i><b></b></div>
+          <div class="ml-grip-jaw ml-grip-jaw-right"><i></i><b></b></div>
+          <div class="ml-grip-bottom"></div>
+          <div class="ml-grip-track"></div>
+        </div>
+        <div class="ml-study-copy"><h4 id="grip-title">A controlled spring return.</h4><p>Open and close the visible side jaws. The spring response settles into position without hiding the mechanism.</p><button class="ml-inline-action" id="grip-toggle" type="button" aria-pressed="false">Release grippers <span aria-hidden="true">↗</span></button></div>
+      </article>
+      <article class="ml-study-card ml-reveal" aria-labelledby="focus-title">
+        <div class="ml-study-top"><span>STUDY 03 / FOCUS</span><span>OPTICAL TRAVEL</span></div>
+        <div class="ml-focus-stage" id="focus-stage">
+          <div class="ml-focus-halo"></div><div class="ml-focus-ring ml-focus-ring-a"></div><div class="ml-focus-ring ml-focus-ring-b"></div><div class="ml-focus-ring ml-focus-ring-c"></div><div class="ml-focus-reticle"><i></i></div>
+          <span class="ml-focus-near">NEAR</span><span class="ml-focus-far">FAR</span>
+        </div>
+        <div class="ml-study-copy"><h4 id="focus-title">Pull focus, precisely.</h4><p>Adjust the focus study and watch the optical reticle and range indicator respond together.</p><div class="ml-focus-control"><label for="focus-range">FOCUS TRAVEL</label><output id="focus-output" for="focus-range">50%</output></div><input class="ml-range ml-focus-range" id="focus-range" type="range" min="0" max="100" value="50" aria-label="Adjust conceptual focus travel"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ml-closing">
+    <div class="ml-wrap ml-closing-inner ml-reveal"><p class="ml-kicker">04 / BACK TO THE PRODUCT</p><h3>Every element.<br><em>In its place.</em></h3><p>Return to the LUMIXOR product story and explore the camera as one complete system.</p><a class="ml-button ml-button-primary" href="#product-story" data-go="0">Return to product story <span aria-hidden="true">↗</span></a></div>
+    <div class="ml-footer ml-wrap"><span>© LUMIXOR / MOTION STUDIO</span><span>CONCEPT UNDER DEVELOPMENT</span><a href="#applications" data-go="1">Explore applications ↑</a></div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"><div class="footer-top"><a href="#product-story" class="footer-mark-small">LUMIXOR</a><span>INDEPENDENT CAMERA / PRODUCT CONCEPT</span><a href="#product-story" class="back-top">BACK TO TOP <i data-lucide="arrow-up-right"></i></a></div><div class="footer-wordmark font-display">LUMIXOR</div><div class="footer-bottom"><span>© 2026 LUMIXOR / CONCEPT UNDER DEVELOPMENT</span><span>MORE THAN A LENS. A NEW PERSPECTIVE.</span><a href="https://github.com/Anurag161-stack/lumixor-optical-choreography" target="_blank" rel="noreferrer">PROJECT REPOSITORY <i data-lucide="arrow-up-right"></i></a></div></footer>
+
+
+
+<div class="kit-scrim" id="kit-scrim" aria-hidden="true"></div>
+<aside class="kit-drawer" id="kit-drawer" aria-labelledby="kit-title" aria-hidden="true" inert tabindex="-1">
+  <div class="kit-drawer-head">
+    <div><p class="eyebrow">LUMIXOR / CONCEPT KIT</p><h2 id="kit-title">Keep the idea close.</h2></div>
+    <button class="icon-button" id="kit-close" type="button" aria-label="Close concept kit"><i data-lucide="x"></i></button>
+  </div>
+  <div class="kit-drawer-content">
+    <div class="kit-product-image"><img src="assets/lumixor-fallback.webp" alt="LUMIXOR external-camera product concept mounted on a smartphone"><span>PRODUCT STUDY / GRAPHITE + TITANIUM</span></div>
+    <div class="kit-product-row"><div><p class="eyebrow">SAVED CONCEPT</p><h3>LUMIXOR camera system</h3><p>Independent optics · spring mount · USB-C data</p></div><b id="kit-quantity">0</b></div>
+    <div class="kit-note"><i data-lucide="info" aria-hidden="true"></i><p>This is a saved concept list, not a shopping cart. LUMIXOR is still under development; there is no live stock, price or checkout.</p></div>
+    <button class="kit-copy" id="kit-copy" type="button"><i data-lucide="copy"></i> Copy concept brief</button>
+    <p class="kit-copy-status" id="kit-copy-status" aria-live="polite"></p>
+  </div>
+  <div class="kit-drawer-foot"><span>NO CHECKOUT / NOT FOR SALE</span><a href="#concept-status" id="kit-status-link">Development status <i data-lucide="arrow-up-right"></i></a></div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js" defer></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<script src="assets/lumixor.js" defer></script>
+<script src="assets/main-motion.js" defer></script>
+<script src="assets/motion-lab.js" defer></script>
+<script src="assets/v16-ui.js" defer></script></body></html>
